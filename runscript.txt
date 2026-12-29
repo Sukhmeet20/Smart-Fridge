@@ -1,0 +1,14 @@
+
+
+
+creat venv
+=========
+
+py -3.11 -m venv venv
+
+activate
+========
+e:
+cd E:\python_project\food_spoil_fridge
+
+venv\Scripts\activate

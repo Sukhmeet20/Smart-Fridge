@@ -1,0 +1,13 @@
+{
+  "esp32_ip": "192.168.0.119",
+  "sensor_names": {
+    "mq135": "ODUR SENSOR",
+    "mq2": "UN HEALTRHY GAS SENSOR",
+    "fridgeTemp": "Fridge Temp",
+    "fridgeHum": "Fridge Humidity",
+    "ambientTemp": "Ambient Temp",
+    "ambientHum": "Ambient Humidity"
+  },
+  "telegram_token": "9276977593:AAGtPYELpPdb9RrWtrFJtU_22fktIkw21uM",
+  "telegram_chat": "1388627814"
+}

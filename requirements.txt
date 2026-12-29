@@ -1,0 +1,79 @@
+====================================================================
+ESP32 FOOD SPOILAGE DETECTION & ALERT SYSTEM - PROJECT REQUIREMENTS
+====================================================================
+
+1. PROJECT OVERVIEW
+-------------------
+Purpose: Benchtop Demonstration System
+Objective: Monitor ambient temperature, humidity, and volatile spoilage gases 
+(ammonia, alcohol/ethanol, benzene) to detect early food spoilage and trigger 
+multi-modal alerts (Visual LCD, Scrolling LED Matrix, Audio Buzzer, and Remote 
+Telegram Bot Notifications).
+
+2. HARDWARE REQUIREMENTS
+------------------------
+- Microcontroller: ESP32 Development Board (30-pin or 38-pin with Wi-Fi)
+- Gas Sensor: MQ-135 Air Quality / Gas Sensor Module (Ammonia, Alcohol, Smoke)
+- Temp & Humidity Sensor: DHT11 Digital Temperature and Humidity Sensor Module
+- Primary Display: 16x2 Character LCD with I2C Interface Backpack (PCF8574)
+- Secondary Display: 8x8 LED Dot Matrix Module with MAX7219 Driver
+- Audio Alert: Active Piezo Buzzer (3.3V - 5V compatible)
+- Power Supply: Micro-USB / USB-C Cable + 5V/2A Adapter or Laptop USB Port
+- Prototyping: Breadboard and Male-to-Female / Male-to-Male Jumper Wires
+
+3. PINOUT & WIRING CONNECTIONS (ESP32)
+--------------------------------------
+[MQ-135 Gas Sensor]
+- VCC  -> 5V (VIN)
+- GND  -> GND
+- AO   -> GPIO 34 (ADC1 - Safe to use alongside Wi-Fi)
+
+[DHT11 Sensor]
+- VCC  -> 3.3V or 5V
+- GND  -> GND
+- DATA -> GPIO 4
+
+[16x2 I2C LCD Display]
+- VCC  -> 5V (VIN)
+- GND  -> GND
+- SDA  -> GPIO 21
+- SCL  -> GPIO 22
+
+[8x8 MAX7219 LED Matrix]
+- VCC  -> 5V (VIN)
+- GND  -> GND
+- DIN  -> GPIO 23 (VSPI MOSI)
+- CS   -> GPIO 5  (VSPI SS)
+- CLK  -> GPIO 18 (VSPI SCK)
+
+[Active Buzzer]
+- Positive (+) -> GPIO 25
+- Negative (-) -> GND
+
+4. SOFTWARE & IDE REQUIREMENTS
+------------------------------
+- IDE: Arduino IDE (v1.8.19 or v2.x+)
+- Board Package: esp32 by Espressif Systems (via Arduino Boards Manager)
+- Required Libraries (Install via Arduino Library Manager):
+  1. DHT sensor library (by Adafruit)
+  2. Adafruit Unified Sensor (dependency for DHT)
+  3. LiquidCrystal_I2C (by Frank de Brabander)
+  4. MD_Parola (by majicDesigns)
+  5. MD_MAX72XX (by majicDesigns)
+  6. UniversalTelegramBot (by Brian Lough)
+  7. ArduinoJson (by Benoit Blanchon)
+- Optional Utility: Gluster / LED Matrix Font Generator (for custom glyphs/text)
+
+5. NETWORK & TELEGRAM BOT SETUP
+-------------------------------
+- Active 2.4 GHz Wi-Fi Network or Mobile Hotspot (ESP32 does not support 5 GHz)
+- Telegram Account on Smartphone/PC
+- Bot Token: Obtained by messaging @BotFather on Telegram (/newbot)
+- Chat ID: Obtained by messaging @userinfobot on Telegram
+
+6. BENCHTOP DEMONSTRATION ITEMS
+-------------------------------
+- Spoilage Simulator (Gas): Hand sanitizer, rubbing alcohol, or overripe fruit 
+  in a small cup placed near the MQ-135 sensor.
+- Spoilage Simulator (Humidity): Exhaling gently near the DHT11 sensor grid.
+====================================================================
